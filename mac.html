@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .cal{
+            height : 235px;
+            width : 200px;
+            background-color : gray;
+            padding : 15px;
+            box-sizing : border-box;
+            border-radius : 20px;
+        }
+        input[type = text]{
+            height : 30px;
+            width : 100%;
+            box-sizing : border-box;
+            font-size : 20px;
+            border-radius : 10px;
+        }
+        .row{
+            display: flex;
+            justify-content: space-evenly;
+        }
+        button{
+            width : 35%;
+            height : 35px;
+            box-sizing : border-box;
+            font-size : 20px;
+            border-radius : 5px;
+            cursor : pointer;
+        }
+    </style>
+    <script>
+        function add(num){
+            document.f1.t1.value += num;
+        }
+        function val(){
+            var num = document.f1.t1.value;
+            var result;
+           try{
+            result = eval(num);
+           }catch(e){
+            result = "invalid";
+           }
+           document.f1.t1.value = result;
+        }
+        function del(){
+            let cut = document.f1.t1.value;
+            document.f1.t1.value = cut.slice(0,-1);
+        }
+    </script>
+</head>
+<body>
+    <form name = "f1">
+    <div class = "cal">
+         <input type="text" name = "t1">
+         <div class = "row">
+    <button type="button" onclick = "add('1')">1</button>
+    <button type="button" onclick = "add('2')">2</button>
+    <button type="button" onclick = "add('3')">3</button>
+    <button type="button" onclick = "add('+')">+</button>
+    </div>
+    <div class = "row">
+    <button type="button" onclick = "add('4')">4</button>
+    <button type="button" onclick = "add('5')">5</button>
+    <button type="button" onclick = "add('6')">6</button>
+    <button type="button" onclick = "add('-')">-</button>
+    </div>
+    <div class = "row">
+    <button type="button" onclick = "add('7')">7</button>
+    <button type="button" onclick = "add('8')">8</button>
+    <button type="button" onclick = "add('9')">9</button>
+    <button type="button" onclick = "add('*')">x</button>
+    </div>
+    <div class = "row">
+    <button>C</button>
+    <button type="button" onclick = "add('0')">0</button>
+    <button type="button" onclick = "val()">=</button>
+    <button type="button" onclick = "add('/')">/</button>
+    </div>
+    <div class = "row">
+    <button type="button" onclick = "del()">del</button>
+    <button type="button" onclick = "add('.')">.</button>
+    <button type="button" onclick = "add('%')">%</button>
+    <button type="button" onclick = "add('00')">00</button>
+    </div>
+    </div>
+    </form>
+</body>
+</html>

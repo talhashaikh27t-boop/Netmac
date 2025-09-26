@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final Order</title>
+  <style>
+    body { background-color: black; color: white; text-align: center; }
+    img { border-radius: 10px; }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Your Final Order</h1>
+  <div id="summary"></div>
+
+  <button onclick="clearData()">Clear Saved Data</button>
+
+  <script>
+    // Load everything
+    const product = localStorage.getItem("product");
+    const name = localStorage.getItem("name");
+    const qty = localStorage.getItem("qty");
+    const custName = localStorage.getItem("custName");
+    const room = localStorage.getItem("room");
+    const flat = localStorage.getItem("flat");
+    const address = localStorage.getItem("address");
+    const landmark = localStorage.getItem("landmark");
+
+    document.getElementById("summary").innerHTML = `
+      <img src="${product}" width="200"><br>
+      <h2>${name}</h2>
+      <p>Quantity: ${qty}</p>
+      <hr>
+      <h3>Customer Details</h3>
+      <p>Name: ${custName}</p>
+      <p>Room: ${room}</p>
+      <p>Flat: ${flat}</p>
+      <p>Address: ${address}</p>
+      <p>Landmark: ${landmark}</p>
+    `;
+
+    // Function to clear
+    function clearData() {
+      localStorage.clear();
+      alert("All saved order data deleted!");
+      location.reload();
+    }
+  </script>
+</body>
+</html>

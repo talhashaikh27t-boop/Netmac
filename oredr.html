@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: black;
+        }
+        .par{
+            display: flex;
+        }
+        .box{
+            background-color: black;
+            color: white;
+            width: 300px;
+            height: 400px;
+            text-align: center;
+            align-items: center;
+            border-radius: 10px;
+            border: groove black;
+        }
+        img{
+            border-radius: 10px;
+        }
+        form{
+            border: groove black;
+            background-color: black;
+            color: white;
+            width: 890px;
+            height: 540px;
+            position: relative;
+            left: 330px;
+            bottom: 407px;
+            border-radius: 10px;
+        }
+        #no1,#no2,#no3,#no4,#no5{
+            text-transform: uppercase;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 30px;
+            position: relative;
+            left: 30px;
+        }
+        #num1{
+            position: relative;
+            left: 340px;
+            bottom: 70px;
+            width: 500px;
+            height: 40px;
+            border-radius: 10px;
+            font-size: 30px;
+            font-family: 'Times New Roman', Times, serif;
+            text-align: center;
+            background-color: black;
+            color: white;
+            border: groove black;
+        }
+        #no2{
+            position: relative;
+            bottom: 50px;
+        }
+        #num2{
+            position: relative;
+            left: 283px;
+            bottom: 120px;
+            width: 555px;
+            height: 40px;
+            border-radius: 10px;
+            font-size: 30px;
+            font-family: 'Times New Roman', Times, serif;
+            text-align: center;
+            background-color: black;
+            color: white;
+            border: groove black;
+        }
+        #no3{
+            position: relative;
+            bottom: 100px;
+        }
+         #num3{
+            position: relative;
+            left: 265px;
+            bottom: 170px;
+            width: 570px;
+            height: 40px;
+            border-radius: 10px;
+            font-size: 30px;
+            font-family: 'Times New Roman', Times, serif;
+            text-align: center;
+            background-color: black;
+            color: white;
+            border: groove black;
+        }
+        #no4{
+            position: relative;
+            bottom: 150px;
+        }
+        textarea{
+            position: relative;
+            left: 195px;
+            bottom: 223px;
+            width: 640px;
+            height: 40px;
+            border-radius: 10px;
+            font-size: 30px;
+            font-family: 'Times New Roman', Times, serif;
+            text-align: center;
+            background-color: black;
+            color: white;
+            border: groove black;
+        }
+         #no5{
+            position: relative;
+            bottom: 200px;
+        }
+        #num4{
+            position: relative;
+            left: 210px;
+            bottom: 270px;
+            width: 620px;
+            height: 40px;
+            border-radius: 10px;
+            font-size: 30px;
+            font-family: 'Times New Roman', Times, serif;
+            text-align: center;
+            background-color: black;
+            color: white;
+            border: groove black;
+        }
+         #num5{
+            position: relative;
+            left: 30px;
+            bottom: 250px;
+            width: 810px;
+            height: 40px;
+            border-radius: 10px;
+            font-size: 30px;
+            font-family: 'Times New Roman', Times, serif;
+            text-align: center;
+            background-color: gray;
+            color: black;
+            border: groove gray;
+        }
+    </style>
+</head>
+<body>
+    <div class="par">
+    <div class = "box">
+    <h1>Order Summary</h1>
+    
+  <div id="order"></div>
+  </div>
+  </div>
+  <form id = "f1">
+    <p id = "no1">enter your name : </p><input type="text" name = "t1" id = "num1">
+    <p id = "no2">room number : </p><input type="number" name = "t2" id = "num2">
+    <p id = "no3">flat number : </p><input type="number" name = "t3" id = "num3">
+    <p id = "no4">address : </p><textarea id = "t1"></textarea>
+    <p id = "no5">lanmark : </p><input type="text" name = "t4" id="num4">
+    <input type="submit" id = "num5" value="order">
+  </form>
+  <script>
+    // Load existing product info from localStorage
+    const product = localStorage.getItem("product");
+    const name = localStorage.getItem("name");
+    const qty = localStorage.getItem("qty");
+
+    if (product && name && qty) {
+      document.getElementById("order").innerHTML = `
+        <img src="${product}" width="200"><br>
+        <h2>${name}</h2>
+        <p>Quantity: ${qty}</p>
+      `;
+    }
+
+    // Save order details on submit
+    document.getElementById("f1").addEventListener("submit", function(e) {
+      e.preventDefault(); // stop page refresh
+
+      localStorage.setItem("custName", document.getElementById("num1").value);
+      localStorage.setItem("room", document.getElementById("num2").value);
+      localStorage.setItem("flat", document.getElementById("num3").value);
+      localStorage.setItem("address", document.getElementById("t1").value);
+      localStorage.setItem("landmark", document.getElementById("num4").value);
+
+      // go to final page
+      window.location.href = "final.html";
+    });
+  </script>
+</body>
+</html>
